@@ -8,7 +8,10 @@ export default function Cover() {
   const { snap } = useFx();
   return (
     <header className="cover paper" id="top">
-      <img className="cover-halftone" src={stickers.cvHalftone} alt="" aria-hidden="true" />
+      {/* Хажуугийн жижиг том толгойтой стикер */}
+      <button className="cover-side" onClick={snap} aria-label="Улаан цамцтай Энхжинийг зурагла">
+        <img src={stickers.bigRed} alt="Энхжин — улаан цамцтай" />
+      </button>
       <span className="pixel-hi">HELLO, I'M</span>
 
       <h1 className="cover-name">
@@ -22,7 +25,7 @@ export default function Cover() {
       </p>
 
       <button className="cover-sticker" onClick={snap} aria-label="Энхжинийг зурагла">
-        <img src={stickers.lake} alt="Баттулга Энхжин" />
+        <img src={stickers.bigSuit} alt="Баттулга Энхжин" />
       </button>
 
       <p className="cover-sentence">
@@ -31,7 +34,7 @@ export default function Cover() {
         ))}
       </p>
 
-      <span className="hand-note">← намайг дар 📸</span>
+      <span className="hand-note">намайг дар 📸 →</span>
       <span className="cover-meta">{me.lastName} {me.firstName} · {me.city}</span>
       <a className="scroll-hint" href="#contents">доош ↓</a>
     </header>

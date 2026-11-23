@@ -44,7 +44,21 @@ export function About() {
 }
 
 /* ---------- УР ЧАДВАР: маалинган дэвсгэр + тугалган хайрцаг ---------- */
+// Түвшингээс хамаарч үг гаргах
+function levelWord(n) {
+  if (n >= 85) return "мастер ✨";
+  if (n >= 70) return "итгэлтэй 💪";
+  if (n >= 60) return "дунд 🙂";
+  return "сурч байна 🌱";
+}
+
 export function Skills() {
+  const [active, setActive] = useState(null); // дарсан ур чадвар
+  const { unlock } = useFx();
+  const pick = (s) => {
+    setActive(s);
+    unlock("skills", "Ур чадварын хайрцаг нээлээ 🧰", "🧰");
+  };
   return (
     <section className="page skills" id="skills">
       <Heading script="Skills" caps="& ГЭРЧИЛГЭЭ" />
@@ -55,10 +69,30 @@ export function Skills() {
         <div className="tin">
           <div className="tin-in">
             {skills.map((s, i) => (
-              <span key={s.name} className="app" style={{ "--c": s.color, "--t": `${[-8, 6, -3, 10, -6, 4, -10, 7, -4, 9][i]}deg` }} title={s.name}>
+              <button key={s.name} className={`app ${active?.name === s.name ? "on" : ""}`} onClick={() => pick(s)}
+                style={{ "--c": s.color, "--t": `${[-8, 6, -3, 10, -6, 4, -10, 7, -4, 9][i]}deg` }} aria-pressed={active?.name === s.name}>
                 <b>{s.short}</b><small>{s.name}</small>
-              </span>
+              </button>
             ))}
+          </div>
+          {/* Сонгосон ур чадварын түвшин — хувь + 10 зураас */}
+          <div className="meter" aria-live="polite">
+            {active ? (
+              <div key={active.name} className="meter-in">
+                <div className="meter-top">
+                  <b>{active.name}</b>
+                  <span className="meter-pct">{active.level}%</span>
+                </div>
+                <div className="dashes" role="progressbar" aria-valuenow={active.level} aria-valuemin={0} aria-valuemax={100}>
+                  {Array.from({ length: 10 }, (_, i) => (
+                    <i key={i} className={i < Math.round(active.level / 10) ? "fill" : ""} style={{ "--c": active.color, animationDelay: `${i * 60}ms` }} />
+                  ))}
+                </div>
+                <p><span>{levelWord(active.level)}</span> · {active.note}</p>
+              </div>
+            ) : (
+              <p className="meter-hint">👆 дүрс дээр дараад түвшинг нь хар</p>
+            )}
           </div>
         </div>
       </div>
@@ -78,9 +112,12 @@ export function Work() {
             <div className="work-tags">{p.tags.map((t, j) => <Tag key={t} tilt={j ? 3 : -3}>{t}</Tag>)}</div>
             <h3 className="caps">{p.title}</h3>
             <p>{p.desc}</p>
-            {p.link
-              ? <a className="work-link" href={p.link} target="_blank" rel="noreferrer">үзэх ↗</a>
-              : <span className="work-link soon">удахгүй</span>}
+            <div className="work-links">
+              {p.link
+                ? <a className="work-link" href={p.link} target="_blank" rel="noreferrer">сайт үзэх ↗</a>
+                : <span className="work-link soon">удахгүй</span>}
+              {p.code && <a className="work-link" href={p.code} target="_blank" rel="noreferrer">код ↗</a>}
+            </div>
           </article>
         ))}
       </div>

@@ -2,17 +2,16 @@
 //  БҮХ АГУУЛГА ЭНД — текст, төсөл, холбоос солих бол зөвхөн энийг засна.
 // ============================================================
 import times from "../assets/stickers/times-sticker.webp";
-import lake from "../assets/stickers/lake-sticker.webp";
 import night from "../assets/stickers/night-sticker.webp";
 import cv from "../assets/stickers/cv-sticker.webp";
-import cvHalftone from "../assets/stickers/cv-halftone.webp";
-import lakeHalftone from "../assets/stickers/lake-halftone.webp";
+import bigSuit from "../assets/stickers/bighead-suit.webp";   // том толгойтой стикер (нүүр)
+import bigRed from "../assets/stickers/bighead-red.webp";
 import strip1 from "../assets/photos/strip-1.jpg";
 import strip2 from "../assets/photos/strip-2.jpg";
 import strip3 from "../assets/photos/strip-3.jpg";
 
 // Урагдсан цаасан стикерүүд (rembg-ээр арын дэвсгэрийг арилгаж, Python-оор ирмэг хийсэн)
-export const stickers = { times, lake, night, cv, cvHalftone, lakeHalftone };
+export const stickers = { times, night, cv, bigSuit, bigRed };
 export const strip = [strip1, strip2, strip3];
 
 export const me = {
@@ -41,18 +40,19 @@ export const contact = {
   facebook: "https://www.facebook.com/enhjinbattulga17",
 };
 
-// Ур чадвар — "цагаан тугалган хайрцаг" дотор апп-ын дүрс шиг
+// Ур чадвар — "тугалган хайрцаг" дотор апп-ын дүрс шиг. Дарахад level (0–100%) гарна.
+// TODO: level-ийг өөрийнхөө үнэлгээгээр тохируул
 export const skills = [
-  { name: "SQL", short: "SQL", color: "#e38c2d" },
-  { name: "Python", short: "Py", color: "#3776ab" },
-  { name: "React", short: "⚛", color: "#1fa4c9" },
-  { name: "JavaScript", short: "JS", color: "#e6c229" },
-  { name: "HTML", short: "<>", color: "#e34c26" },
-  { name: "C / C#", short: "C#", color: "#7b3fa0" },
-  { name: "Power BI", short: "BI", color: "#d9a400" },
-  { name: "SQL Server", short: "SS", color: "#b0262f" },
-  { name: "MS Office", short: "Of", color: "#d24726" },
-  { name: "Supabase", short: "Sb", color: "#2f9e6e" },
+  { name: "SQL", short: "SQL", color: "#e38c2d", level: 85, note: "Query, JOIN, тайлан" },
+  { name: "MS Office", short: "Of", color: "#d24726", level: 90, note: "Excel, Word, PowerPoint" },
+  { name: "Power BI", short: "BI", color: "#d9a400", level: 75, note: "Dashboard, визуалчлал" },
+  { name: "Python", short: "Py", color: "#3776ab", level: 65, note: "Өгөгдөл боловсруулах" },
+  { name: "HTML / CSS", short: "<>", color: "#e34c26", level: 80, note: "Вэб хуудас, responsive" },
+  { name: "JavaScript", short: "JS", color: "#e6c229", level: 65, note: "DOM, логик" },
+  { name: "React", short: "⚛", color: "#1fa4c9", level: 70, note: "Компонент, state" },
+  { name: "SQL Server", short: "SS", color: "#b0262f", level: 70, note: "Өгөгдлийн сан" },
+  { name: "Supabase", short: "Sb", color: "#2f9e6e", level: 60, note: "DB, auth, deploy" },
+  { name: "C / C#", short: "C#", color: "#7b3fa0", level: 55, note: "Програмчлалын үндэс" },
 ];
 
 export const certs = [
@@ -69,7 +69,8 @@ export const projects = [
   { id: "green-pyramid", title: "Green Pyramid", emoji: "♻️", color: "#2f9e5b", device: "phone",
     tags: ["🥇 1-р байр", "2026"], desc: "Хог ангилж, дахин боловсруулахыг хөгжилтэй болгох апп.", link: "" },
   { id: "ism-museum", title: "ISM Digital Museum", emoji: "🏛️", color: "#5b5bd6", device: "laptop",
-    tags: ["React", "Supabase"], desc: "МСМ тэнхимийн багш нар, түүхийн цахим музей.", link: "https://github.com/Enkhjineeyo/ism-museum" },
+    tags: ["React", "Supabase", "Vercel"], desc: "МСМ тэнхимийн түүх, багш нар, зургийн цомгийн цахим музей.",
+    image: "/projects/ism-museum.jpg", link: "https://ism-museum-nu.vercel.app/", code: "https://github.com/Enkhjineeyo/ism-museum" },
   { id: "bella", title: "Bella", emoji: "💄", color: "#d6457a", device: "phone",
     tags: ["🥉 3-р байр", "AI"], desc: "AI-аар гоо сайхны зөвлөгөө өгөх апп.", link: "" },
   { id: "ufe-new-year", title: "СЭЗИС New Year", emoji: "🎆", color: "#a8323e", device: "laptop",
