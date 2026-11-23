@@ -67,7 +67,7 @@ export const certs = [
 // Скриншот: public/projects/нэр.png хийгээд image: "/projects/нэр.png"
 export const projects = [
   { id: "green-pyramid", title: "Green Pyramid", emoji: "♻️", color: "#2f9e5b", device: "phone",
-    tags: ["🥇 1-р байр", "2026"], desc: "Хог ангилж, дахин боловсруулахыг хөгжилтэй болгох апп.", link: "" },
+       tags: ["🥇 1-р байр", "2026"], desc: "Хог ангилж, дахин боловсруулахыг хөгжилтэй болгох апп.", link: "https://green-pyramid.vercel.app/" },
   { id: "ism-museum", title: "ISM Digital Museum", emoji: "🏛️", color: "#5b5bd6", device: "laptop",
     tags: ["React", "Supabase", "Vercel"], desc: "МСМ тэнхимийн түүх, багш нар, зургийн цомгийн цахим музей.",
     image: "/projects/ism-museum.jpg", link: "https://ism-museum-nu.vercel.app/", code: "https://github.com/Enkhjineeyo/ism-museum" },
