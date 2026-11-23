@@ -87,8 +87,6 @@ function Site() {
 
       <footer className="footer">
         <p className="script">xoxo, Enkhjin</p>
-        <p>© {me.lastName} {me.firstName} · React + Vite · гараар хийсэн scrapbook</p>
-        <p className="hint">psst… гар дээр <kbd>cheese</kbd> гэж бич 🤫</p>
       </footer>
 
       {/* key солигдоход Stories шинээр эхэлнэ (slide 0-оос) */}

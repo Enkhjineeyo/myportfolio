@@ -108,7 +108,14 @@ export function Work() {
       <div className="work-grid">
         {projects.map((p, i) => (
           <article className="work-item" key={p.id} style={{ "--t": `${[-1.5, 1, -1, 1.5, -.5][i]}deg` }}>
-            <Tray><Device project={p} /></Tray>
+                        {/* Холбоос байвал таваг (зураг) дээр дарахад сайт руу шилжинэ */}
+            {p.link ? (
+              <a className="work-media" href={p.link} target="_blank" rel="noreferrer" aria-label={`${p.title} сайт руу орох`}>
+                <Tray><Device project={p} /></Tray>
+              </a>
+            ) : (
+              <Tray><Device project={p} /></Tray>
+            )}
             <div className="work-tags">{p.tags.map((t, j) => <Tag key={t} tilt={j ? 3 : -3}>{t}</Tag>)}</div>
             <h3 className="caps">{p.title}</h3>
             <p>{p.desc}</p>
