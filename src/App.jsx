@@ -5,7 +5,7 @@ import { About, Contact, Impact, Skills, Work } from "./components/Pages";
 import Stories from "./components/Stories";
 import { FxProvider, store, useFx } from "./fx";
 import { LangProvider, useLang } from "./i18n";
-import { ui } from "./data/profile";
+import { contact, ui } from "./data/profile";
 
 function Site() {
   const { shots, snap, unlock, sound, setSound } = useFx();
@@ -72,6 +72,7 @@ function Site() {
         </div>
         <div className="nav-tools">
           <span className="shots" title="📸">📸 {shots}</span>
+          <a className="nav-cv" href={contact.cv} download aria-label={t(ui.cv)}>⬇ CV</a>
           {/* Хэл солих товч: MN ⇄ EN */}
           <button className="lang-btn" onClick={() => setLang(lang === "mn" ? "en" : "mn")} aria-label="Language / Хэл">
             {lang === "mn" ? "EN" : "MN"}

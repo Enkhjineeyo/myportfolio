@@ -45,6 +45,8 @@ export const contact = {
   github: "https://github.com/Enkhjineeyo",
   instagram: "https://www.instagram.com/bnkhjn_aei/",
   instagramHandle: "@bnkhjn_aei",
+  // Албан ёсны CV (гэрийн хаягийг хассан нийтийн хувилбар) — public/cv/ хавтсанд
+  cv: "/cv/Battulga-Enkhjin-CV.pdf",
   facebook: "https://www.facebook.com/enhjinbattulga17",
 };
 
@@ -166,4 +168,6 @@ export const ui = {
   code: { mn: "код", en: "code" },
   soon: { mn: "удахгүй", en: "coming soon" },
   sayHi: { mn: ["сайн уу", "гэж", "бичээрэй"], en: ["just", "say", "hi"] },
+  cv: { mn: "CV татах", en: "Download CV" },
+  cvSub: { mn: "албан ёсны CV · PDF", en: "formal CV · PDF" },
 };

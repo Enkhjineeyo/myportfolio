@@ -184,6 +184,7 @@ export function Contact() {
     { label: "Instagram", sub: contact.instagramHandle, href: contact.instagram, c: "#d62976" },
     { label: "Facebook", sub: "enhjinbattulga17", href: contact.facebook, c: "#1877f2" },
     { label: "GitHub", sub: "Enkhjineeyo", href: contact.github, c: "#24292f" },
+    { label: "CV ⬇", sub: t(ui.cvSub), href: contact.cv, c: "#b3126f", download: true },
   ];
   return (
     <section className="page contact paper" id="contact">
@@ -195,8 +196,9 @@ export function Contact() {
         <p className="script big-script">let's talk</p>
         <div className="socials">
           {links.map((l, i) => (
-            <a key={l.label} className="social" href={l.href} target="_blank" rel="noreferrer"
-               style={{ "--c": l.c, "--t": `${[-3, 2, -2, 3][i]}deg` }}>
+            <a key={l.label} className={`social ${l.download ? "social-cv" : ""}`} href={l.href}
+               {...(l.download ? { download: true } : { target: "_blank", rel: "noreferrer" })}
+               style={{ "--c": l.c, "--t": `${[-3, 2, -2, 3, -1][i]}deg` }}>
               <b>{l.label}</b><small>{l.sub}</small>
             </a>
           ))}

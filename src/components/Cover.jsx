@@ -1,6 +1,6 @@
 // НҮҮР ХУУДАС — цэгэн торон, үрчийсэн цаасан дээрх коллаж.
 // Нэр (script), чиглэл, нэг өгүүлбэр (цаасан туузууд), том толгойтой стикерүүд.
-import { me, stickers, ui } from "../data/profile";
+import { contact, me, stickers, ui } from "../data/profile";
 import { useFx } from "../fx";
 import { useLang } from "../i18n";
 import { TapeWord } from "./Deco";
@@ -36,6 +36,9 @@ export default function Cover() {
           <TapeWord key={w} tilt={[-3, 2, -1, 3, -2, 1][i % 6]}>{w}</TapeWord>
         ))}
       </p>
+
+      {/* Албан ёсны CV татах */}
+      <a className="cv-btn cover-cv" href={contact.cv} download>⬇ {t(ui.cv)} <small>PDF</small></a>
 
       <span className="hand-note">{t(ui.tapMe)}</span>
       <span className="cover-meta">{t(me.lastName)} {t(me.firstName)} · {t(me.city)}</span>
