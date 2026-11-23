@@ -1,9 +1,11 @@
 // Scrapbook-ийн хуудаснууд:
 // Тухай (дэвтэр) · Ур чадвар (тугалган хайрцаг) · Бүтээл (мөнгөн таваг)
 // · Үр дүн (бичгийн машины шошго) · Холбоо барих (стикер)
+// Бүх текст t(...)-ээр дамжиж сонгосон хэлээр (MN/EN) гарна.
 import { useState } from "react";
-import { certs, contact, flips, impact, me, projects, skills, stickers, strip } from "../data/profile";
+import { certs, contact, flips, impact, me, projects, skills, stickers, strip, ui } from "../data/profile";
 import { useFx } from "../fx";
+import { useLang } from "../i18n";
 import { Device, Lace, PaperClip, Pen, Tag, TapeWord, Tray } from "./Deco";
 
 function Heading({ script, caps }) {
@@ -18,6 +20,7 @@ function Heading({ script, caps }) {
 /* ---------- ТУХАЙ: нээлттэй дэвтэр + фото кабины хальс ---------- */
 export function About() {
   const { snap } = useFx();
+  const { t } = useLang();
   return (
     <section className="page about" id="about">
       <Lace className="lace-top" />
@@ -25,52 +28,56 @@ export function About() {
         <div className="binder-page left">
           <PaperClip className="clip-l" />
           <p className="script hi">Hi,</p>
-          <p className="caps im">БИ ЭНХЖИН</p>
-          <p className="typewriter">{me.bio}</p>
+          <p className="caps im">{t(ui.imCaps)}</p>
+          <p className="typewriter">{t(me.bio)}</p>
           <Pen className="pen-about" />
         </div>
         <div className="rings" aria-hidden="true"><i /><i /><i /><i /></div>
         <div className="binder-page right">
-          <p className="caps small">ГУРВАН БАРИМТ</p>
-          <ul className="typewriter facts">{me.facts.map((f) => <li key={f}>{f}</li>)}</ul>
-          <p className="hand">— бас үргэлж эерэг ☀️</p>
+          <p className="caps small">{t(ui.threeFacts)}</p>
+          <ul className="typewriter facts">{me.facts.map((f, i) => <li key={i}>{t(f)}</li>)}</ul>
+          <p className="hand">{t(ui.alwaysPositive)}</p>
         </div>
       </div>
-      <button className="photo-strip" onClick={snap} aria-label="Фото кабины хальс">
-        {strip.map((s, i) => <img key={i} src={s} alt={`Энхжин ${i + 1}`} />)}
+      <button className="photo-strip" onClick={snap} aria-label="Photo booth">
+        {strip.map((s, i) => <img key={i} src={s} alt={`Enkhjin ${i + 1}`} />)}
       </button>
     </section>
   );
 }
 
 /* ---------- УР ЧАДВАР: маалинган дэвсгэр + тугалган хайрцаг ---------- */
-// Түвшингээс хамаарч үг гаргах
-function levelWord(n) {
-  if (n >= 85) return "мастер ✨";
-  if (n >= 70) return "итгэлтэй 💪";
-  if (n >= 60) return "дунд 🙂";
-  return "сурч байна 🌱";
-}
-
 export function Skills() {
   const [active, setActive] = useState(null); // дарсан ур чадвар
   const { unlock } = useFx();
+  const { t } = useLang();
+
+  // Түвшингээс хамаарч үг гаргах (мастер / итгэлтэй / дунд / сурч байна)
+  const levelWord = (n) => {
+    const words = t(ui.levels);
+    if (n >= 85) return words[0];
+    if (n >= 70) return words[1];
+    if (n >= 60) return words[2];
+    return words[3];
+  };
+
   const pick = (s) => {
     setActive(s);
-    unlock("skills", "Ур чадварын хайрцаг нээлээ 🧰", "🧰");
+    unlock("skills", t({ mn: "Ур чадварын хайрцаг нээлээ 🧰", en: "Opened the skills tin 🧰" }), "🧰");
   };
+
   return (
     <section className="page skills" id="skills">
-      <Heading script="Skills" caps="& ГЭРЧИЛГЭЭ" />
+      <Heading script="Skills" caps={t(ui.skillsCaps)} />
       <div className="skills-grid">
         <ul className="certs typewriter">
-          {certs.map((c) => <li key={c}>{c}</li>)}
+          {certs.map((c, i) => <li key={i}>{t(c)}</li>)}
         </ul>
         <div className="tin">
           <div className="tin-in">
             {skills.map((s, i) => (
               <button key={s.name} className={`app ${active?.name === s.name ? "on" : ""}`} onClick={() => pick(s)}
-                style={{ "--c": s.color, "--t": `${[-8, 6, -3, 10, -6, 4, -10, 7, -4, 9][i]}deg` }} aria-pressed={active?.name === s.name}>
+                style={{ "--c": s.color, "--t": `${[-8, 6, -3, 10, -6, 4, -10, 7, -4, 9][i % 10]}deg` }} aria-pressed={active?.name === s.name}>
                 <b>{s.short}</b><small>{s.name}</small>
               </button>
             ))}
@@ -88,10 +95,10 @@ export function Skills() {
                     <i key={i} className={i < Math.round(active.level / 10) ? "fill" : ""} style={{ "--c": active.color, animationDelay: `${i * 60}ms` }} />
                   ))}
                 </div>
-                <p><span>{levelWord(active.level)}</span> · {active.note}</p>
+                <p><span>{levelWord(active.level)}</span> · {t(active.note)}</p>
               </div>
             ) : (
-              <p className="meter-hint">👆 дүрс дээр дараад түвшинг нь хар</p>
+              <p className="meter-hint">{t(ui.meterHint)}</p>
             )}
           </div>
         </div>
@@ -102,28 +109,29 @@ export function Skills() {
 
 /* ---------- БҮТЭЭЛ: мөнгөн таваг дээрх төхөөрөмжүүд ---------- */
 export function Work() {
+  const { t } = useLang();
   return (
     <section className="page work" id="work">
-      <Heading script="Projects" caps="& БҮТЭЭЛ" />
+      <Heading script="Projects" caps={t(ui.workCaps)} />
       <div className="work-grid">
         {projects.map((p, i) => (
-          <article className="work-item" key={p.id} style={{ "--t": `${[-1.5, 1, -1, 1.5, -.5][i]}deg` }}>
-                        {/* Холбоос байвал таваг (зураг) дээр дарахад сайт руу шилжинэ */}
+          <article className="work-item" key={p.id} style={{ "--t": `${[-1.5, 1, -1, 1.5, -.5][i % 5]}deg` }}>
+            {/* Холбоос байвал таваг (зураг) дээр дарахад сайт руу шилжинэ */}
             {p.link ? (
-              <a className="work-media" href={p.link} target="_blank" rel="noreferrer" aria-label={`${p.title} сайт руу орох`}>
+              <a className="work-media" href={p.link} target="_blank" rel="noreferrer" aria-label={t(p.title)}>
                 <Tray><Device project={p} /></Tray>
               </a>
             ) : (
               <Tray><Device project={p} /></Tray>
             )}
-            <div className="work-tags">{p.tags.map((t, j) => <Tag key={t} tilt={j ? 3 : -3}>{t}</Tag>)}</div>
-            <h3 className="caps">{p.title}</h3>
-            <p>{p.desc}</p>
+            <div className="work-tags">{p.tags.map((tag, j) => <Tag key={j} tilt={j ? 3 : -3}>{t(tag)}</Tag>)}</div>
+            <h3 className="caps">{t(p.title)}</h3>
+            <p>{t(p.desc)}</p>
             <div className="work-links">
               {p.link
-                ? <a className="work-link" href={p.link} target="_blank" rel="noreferrer">сайт үзэх ↗</a>
-                : <span className="work-link soon">удахгүй</span>}
-              {p.code && <a className="work-link" href={p.code} target="_blank" rel="noreferrer">код ↗</a>}
+                ? <a className="work-link" href={p.link} target="_blank" rel="noreferrer">{t(p.linkLabel || ui.viewSite)} ↗</a>
+                : <span className="work-link soon">{t(ui.soon)}</span>}
+              {p.code && <a className="work-link" href={p.code} target="_blank" rel="noreferrer">{t(ui.code)} ↗</a>}
             </div>
           </article>
         ))}
@@ -136,29 +144,30 @@ export function Work() {
 export function Impact() {
   const [on, setOn] = useState([]);
   const { unlock } = useFx();
+  const { t } = useLang();
   const flip = (i) => {
     const next = on.includes(i) ? on.filter((x) => x !== i) : [...on, i];
     setOn(next);
-    if (next.length === flips.length) unlock("optimist", "Optimist mode: бүгдийг эерэг болголоо", "🌈");
+    if (next.length === flips.length) unlock("optimist", t({ mn: "Optimist mode: бүгдийг эерэг болголоо", en: "Optimist mode: everything flipped positive" }), "🌈");
   };
   return (
     <section className="page impact" id="impact">
-      <Heading script="Impact" caps="& ТООН ҮР ДҮН" />
+      <Heading script="Impact" caps={t(ui.impactCaps)} />
       <div className="impact-grid">
         {impact.map((m, i) => (
-          <div className="metric" key={m.label} style={{ "--t": `${[-2, 1.5, -1, 2, -1.5, 1][i]}deg` }}>
-            <b>{m.n}</b>
-            <Tag>{m.label}</Tag>
+          <div className="metric" key={i} style={{ "--t": `${[-2, 1.5, -1, 2, -1.5, 1][i % 6]}deg` }}>
+            <b>{t(m.n)}</b>
+            <Tag>{t(m.label)}</Tag>
           </div>
         ))}
       </div>
-      <p className="caps filter-title">ЭНХЖИНИЙ ШҮҮЛТҮҮР · ДАР</p>
+      <p className="caps filter-title">{t(ui.filterTitle)}</p>
       <div className="notes">
         {flips.map((f, i) => (
           <button key={i} className={`note ${on.includes(i) ? "on" : ""}`} onClick={() => flip(i)}>
             <span className="note-in">
-              <span className="note-face bad">{f.bad}</span>
-              <span className="note-face good">{f.good}</span>
+              <span className="note-face bad">{t(f.bad)}</span>
+              <span className="note-face good">{t(f.good)}</span>
             </span>
           </button>
         ))}
@@ -169,6 +178,7 @@ export function Impact() {
 
 /* ---------- ХОЛБОО БАРИХ ---------- */
 export function Contact() {
+  const { t } = useLang();
   const links = [
     { label: "Gmail", sub: contact.email, href: `mailto:${contact.email}`, c: "#ea4335" },
     { label: "Instagram", sub: contact.instagramHandle, href: contact.instagram, c: "#d62976" },
@@ -177,12 +187,10 @@ export function Contact() {
   ];
   return (
     <section className="page contact paper" id="contact">
-      <img className="contact-sticker" src={stickers.times} alt="Энхжин даллаж байна" />
+      <img className="contact-sticker" src={stickers.times} alt="Enkhjin waving" />
       <div className="contact-body">
         <p className="contact-words">
-          <TapeWord tilt={-3}>сайн уу</TapeWord>
-          <TapeWord tilt={2}>гэж</TapeWord>
-          <TapeWord tilt={-1}>бичээрэй</TapeWord>
+          {t(ui.sayHi).map((w, i) => <TapeWord key={w} tilt={[-3, 2, -1][i]}>{w}</TapeWord>)}
         </p>
         <p className="script big-script">let's talk</p>
         <div className="socials">

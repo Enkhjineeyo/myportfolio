@@ -91,6 +91,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .nav-links a:hover { transform: rotate(0) translateY(-2px); background: var(--pink-l); }
 .nav-tools { display: flex; align-items: center; gap: 6px; flex: none; }
 .nav-tools button { width: 40px; height: 40px; border-radius: 50%; background: var(--label); box-shadow: 0 2px 4px #0002; }
+.nav-tools .lang-btn { width: auto; padding: 0 12px; border-radius: 999px; font: 700 .8rem var(--mono); background: var(--magenta); color: #fff; }
 .shots { font: .8rem var(--mono); padding: 6px 10px; border: 1.5px dashed var(--muted); border-radius: 999px; }
 
 /* ---------- НҮҮР ---------- */
@@ -219,6 +220,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 [data-theme="night"] .work-item p { background: color-mix(in srgb, #2f2920 88%, transparent); }
 .work-tags { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: -26px; position: relative; z-index: 2; }
 .work-links { display: flex; gap: 14px; }
+.work-media { display: block; width: 100%; max-width: 320px; cursor: pointer; }
 .work-link { font: .9rem var(--mono); color: var(--magenta); text-decoration: none; border-bottom: 2px solid var(--pink); padding: 2px 0; }
 .work-link:hover { background: var(--pink-l); }
 .work-link.soon { color: var(--muted); border-color: transparent; }
@@ -391,7 +393,7 @@ kbd { font: .8rem var(--mono); background: var(--label); color: #2b2224; padding
   .nav-links a { font-size: .75rem; padding: 5px 7px; }
 }
 @media (max-width: 420px) {
-  .nav-tools button:first-of-type { display: none; }
+  .nav-tools button:nth-of-type(2) { display: none; }
   .socials { grid-template-columns: 1fr; }
   .impact-grid { gap: 26px 10px; }
   .note { width: 100%; max-width: 260px; height: 120px; }
@@ -400,4 +402,3 @@ kbd { font: .8rem var(--mono); background: var(--label); color: #2b2224; padding
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
 }
-.work-media { display: block; width: 100%; max-width: 320px; cursor: pointer; }

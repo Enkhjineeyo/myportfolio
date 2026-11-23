@@ -1,19 +1,12 @@
 // "Эффект" — камерын flash, дуу, зургийн тоолуур, achievement toast.
 // React Context ашиглан бүх компонент snap() / unlock()-ийг дуудаж чадна.
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { store } from "./storage";
+import { useLang } from "./i18n";
 
 const FxContext = createContext(null);
 export const useFx = () => useContext(FxContext);
 
-// localStorage зарим орчинд ажиллахгүй тул try/catch-аар хамгаална
-const store = {
-  get(key, fallback) {
-    try { const v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); } catch { return fallback; }
-  },
-  set(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* ignore */ }
-  },
-};
 export { store };
 
 // Камерын "чик" дууг файлгүйгээр WebAudio-р үүсгэнэ (цагаан шуугиан 60ms)
@@ -39,6 +32,7 @@ export function FxProvider({ children }) {
   const [flash, setFlash] = useState(false);
   const [toasts, setToasts] = useState([]);
   const [sound, setSound] = useState(() => store.get("sound", true));
+  const { t } = useLang();
   const unlocked = useRef(new Set(store.get("achievements", [])));
 
   useEffect(() => store.set("shots", shots), [shots]);
@@ -59,11 +53,11 @@ export function FxProvider({ children }) {
     setTimeout(() => setFlash(false), 180);
     setShots((s) => {
       const next = s + 1;
-      if (next === 1) unlock("first-shot", "Анхны кадр! Энхжин шиг бодож эхэллээ", "📸");
-      if (next === 25) unlock("paparazzi", "Paparazzi — 25 зураг авлаа", "🕶️");
+      if (next === 1) unlock("first-shot", t({ mn: "Анхны кадр! Энхжин шиг бодож эхэллээ", en: "First shot! Now you think like Enkhjin" }), "📸");
+      if (next === 25) unlock("paparazzi", t({ mn: "Paparazzi — 25 зураг авлаа", en: "Paparazzi — 25 photos taken" }), "🕶️");
       return next;
     });
-  }, [sound, unlock]);
+  }, [sound, unlock, t]);
 
   return (
     <FxContext.Provider value={{ shots, snap, unlock, sound, setSound }}>

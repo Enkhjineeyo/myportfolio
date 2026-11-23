@@ -4,10 +4,12 @@ import Contents, { personas } from "./components/Contents";
 import { About, Contact, Impact, Skills, Work } from "./components/Pages";
 import Stories from "./components/Stories";
 import { FxProvider, store, useFx } from "./fx";
-import { me } from "./data/profile";
+import { LangProvider, useLang } from "./i18n";
+import { ui } from "./data/profile";
 
 function Site() {
   const { shots, snap, unlock, sound, setSound } = useFx();
+  const { lang, setLang, t } = useLang();
   // Өдөр / шөнө горим: шөнө дэвтэр бараан цаастай болно
   const [night, setNight] = useState(() => store.get("night", false));
   const [openPersona, setOpenPersona] = useState(null);
@@ -26,8 +28,8 @@ function Site() {
       const next = [...seen, id];
       setSeen(next);
       store.set("seen", next);
-      if (next.length === 1) unlock("hello", "Энхжинтэй танилцлаа 👋", "🤝");
-      if (next.length === personas.length) unlock("all", "100% Энхжин — 4 хувилбарыг бүгдийг үзлээ", "💯");
+      if (next.length === 1) unlock("hello", t({ mn: "Энхжинтэй танилцлаа 👋", en: "You met Enkhjin 👋" }), "🤝");
+      if (next.length === personas.length) unlock("all", t({ mn: "100% Энхжин — 4 хувилбарыг бүгдийг үзлээ", en: "100% Enkhjin — you saw all 4 versions" }), "💯");
     }
   };
 
@@ -43,35 +45,39 @@ function Site() {
           emoji: ["📸", "🎀", "✨", "☀️", "💗", "🧀"][i % 6],
         })));
         setTimeout(() => setRain(null), 3500);
-        unlock("cheese", "Say cheese! Нууц код олсон 🧀", "🧀");
+        unlock("cheese", t({ mn: "Say cheese! Нууц код олсон 🧀", en: "Say cheese! You found the secret code 🧀" }), "🧀");
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [snap, unlock]);
+  }, [snap, unlock, t]);
 
   // EASTER EGG 2: логог 5 удаа дарах
   const [logoClicks, setLogoClicks] = useState(0);
   const onLogo = () => {
     const n = logoClicks + 1;
     setLogoClicks(n);
-    if (n === 5) unlock("logo", "Behind the scenes: 1000 удаа refresh хийсэн 😅", "🎬");
+    if (n === 5) unlock("logo", t({ mn: "Behind the scenes: 1000 удаа refresh хийсэн 😅", en: "Behind the scenes: refreshed 1000 times 😅" }), "🎬");
   };
 
   return (
     <>
       <nav className="nav">
-        <button className="logo" onClick={onLogo} aria-label="Лого"><span>E</span>nkhjin</button>
+        <button className="logo" onClick={onLogo} aria-label="Logo"><span>E</span>nkhjin</button>
         <div className="nav-links">
-          <a href="#about">тухай</a>
-          <a href="#skills">чадвар</a>
-          <a href="#work">бүтээл</a>
-          <a href="#contact">холбоо</a>
+          <a href="#about">{t(ui.nav.about)}</a>
+          <a href="#skills">{t(ui.nav.skills)}</a>
+          <a href="#work">{t(ui.nav.work)}</a>
+          <a href="#contact">{t(ui.nav.contact)}</a>
         </div>
         <div className="nav-tools">
-          <span className="shots" title="Энэ сайт дээр авсан зураг">📸 {shots}</span>
-          <button onClick={() => setSound(!sound)} aria-label="Дуу асаах/унтраах">{sound ? "🔊" : "🔇"}</button>
-          <button onClick={() => setNight(!night)} aria-label="Өдөр/шөнө горим">{night ? "🌙" : "☀️"}</button>
+          <span className="shots" title="📸">📸 {shots}</span>
+          {/* Хэл солих товч: MN ⇄ EN */}
+          <button className="lang-btn" onClick={() => setLang(lang === "mn" ? "en" : "mn")} aria-label="Language / Хэл">
+            {lang === "mn" ? "EN" : "MN"}
+          </button>
+          <button onClick={() => setSound(!sound)} aria-label="Sound">{sound ? "🔊" : "🔇"}</button>
+          <button onClick={() => setNight(!night)} aria-label="Day / night">{night ? "🌙" : "☀️"}</button>
         </div>
       </nav>
 
@@ -105,8 +111,10 @@ function Site() {
 
 export default function App() {
   return (
-    <FxProvider>
-      <Site />
-    </FxProvider>
+    <LangProvider>
+      <FxProvider>
+        <Site />
+      </FxProvider>
+    </LangProvider>
   );
 }

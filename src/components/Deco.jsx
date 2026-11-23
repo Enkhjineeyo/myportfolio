@@ -1,4 +1,5 @@
 // Scrapbook-ийн жижиг "эд зүйлс" — бүгд CSS/SVG-ээр гараар зурсан (гадны зураггүй)
+import { useLang } from "../i18n";
 
 // Бичгийн машинаар бичсэн цаасан шошго
 export function Tag({ children, tilt = 0, className = "" }) {
@@ -57,12 +58,14 @@ export function Tray({ children }) {
 
 // Утас / зөөврийн компьютерийн хүрээ. Дэлгэц дээр скриншот эсвэл автомат "дэлгэц"
 export function Device({ project }) {
+  const { t } = useLang();
+  const title = t(project.title);
   const screen = project.image ? (
-    <img src={project.image} alt={`${project.title} скриншот`} loading="lazy" />
+    <img src={project.image} alt={`${title} screenshot`} loading="lazy" />
   ) : (
     <div className="screen-art" style={{ "--c": project.color }}>
       <span className="screen-emoji">{project.emoji}</span>
-      <b>{project.title}</b>
+      <b>{title}</b>
     </div>
   );
   return project.device === "laptop" ? (
