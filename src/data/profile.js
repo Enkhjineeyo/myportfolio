@@ -98,11 +98,11 @@ export const projects = [
   { id: "ufe-new-year", title: { mn: "СЭЗИС New Year", en: "UFE New Year" }, emoji: "🎆", color: "#a8323e", device: "laptop",
     tags: [{ mn: "1200 оюутан", en: "1,200 students" }, { mn: "Тасалбар", en: "Tickets" }],
     desc: { mn: "Шинэ жилийн үдэшлэгийн тасалбар захиалгын сайт.", en: "Ticket booking site for the university New Year party." },
-    link: "https://ufenewyear-chi.vercel.app/", code: "https://github.com/Enkhjineeyo/ufe_new_year" },
+    link: "https://ufenewyear.vercel.app/", code: "https://github.com/Enkhjineeyo/ufe_new_year" },
   { id: "be-lightning", title: "Be Lightning", emoji: "💡", color: "#e0752d", device: "phone",
     tags: ["SWE334", "SaaS"],
     desc: { mn: "Гэрэл, халаагуурын онлайн дэлгүүр + админ.", en: "Online store for lights and heaters, with an admin panel." },
-    link: "" },
+    link: "https://be-lightning.vercel.app/" },
 ];
 
 // Тоон үр дүн
